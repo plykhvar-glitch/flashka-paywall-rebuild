@@ -1,0 +1,31 @@
+{
+  "company": "Flashka",
+  "scope": "paywall",
+  "live": "https://plykhvar-glitch.github.io/flashka-paywall-rebuild/",
+  "today": {
+    "text": "every new student signs up, answers the onboarding, lands on home and meets the same sheet: Professor Ka beside a gold coin, Yearly or Monthly, and “Get Premium yearly”",
+    "source": "audit_frames"
+  },
+  "prices": {
+    "yearly": "$59.99",
+    "monthly": "$9.99",
+    "trial": "none",
+    "source": "US App Store listing (in-app purchase list, via the iTunes lookup and AppMagic)"
+  },
+  "asks": [],
+  "flows": [
+    { "channel": "Meta", "ad": "Esame domani", "headline": "Exam tomorrow? Make tonight count.", "paywall_opens_on": "Free vs Wizard, counted to the exam" },
+    { "channel": "Meta", "ad": "Carica i tuoi PDF", "headline": "Every PDF, as flashcards and quizzes.", "paywall_opens_on": "the PDF turning into a deck" },
+    { "channel": "Meta", "ad": "Registri la lezione", "headline": "Record every lecture. Get every transcript.", "paywall_opens_on": "the lecture recording turning into a transcript" }
+  ],
+  "rebuild": "the ad that brought each student in sets the paywall's headline, its picture and the order of the Free vs Wizard rows; the button reads “Get Wizard · $59.99/year”",
+  "proof": "4.8 on the App Store · 2M+ students",
+  "ideas": [
+    { "title": "Open the paywall on the promise of their ad", "impact": "CR +15–20%" },
+    { "title": "Show what Free leaves them before the exam", "impact": "CR +10–20% · ARPU +3–8%" },
+    { "title": "Put 4.8 stars and 2M+ students under the headline", "impact": "CR +10–15% · ARPU +2–5%" },
+    { "title": "Swap the gold coin for what they came to make", "impact": "CR +5–10% · ARPU +2–5%" },
+    { "title": "Make the button name Wizard and what it charges", "impact": "CR +3–8% · ARPU +1–3%" }
+  ],
+  "impact_note": "Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for Flashka."
+}

@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="light">
+<title>Growth Audit — Flashka</title>
+<meta name="description" content="The Flashka paywall, rebuilt to open on the promise of the ad each student came from, with Free vs Wizard before their exam, your rating above the plans and a button that says what it charges. A growth audit by Adapty.">
+<link rel="icon" href="img/fav.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700;800&family=Chivo+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Shell: flashka.ai — #FAFAFA dotted page, Mona Sans, Chivo Mono labels, the site's #7F22FE purple as the one accent, their coloured tool tiles.
+   Phone: the Flashka paywall sheet — #F8FAFB, lavender glow, Professor Ka, two plan cards, the chunky #B8A4F8 button with its #9B79F4 edge. */
+:root{
+  color-scheme:only light;
+  --ink:#262626; --ink-soft:#3A3A3A; --muted:#6E6E73; --faint:#E2E2E6; --line:rgba(38,38,38,.09);
+  --soft:#FAFAFA; --cream:#F4F2F8; --cream2:#ECE8F4; --white:#FFFFFF;
+  --acc:#7F22FE; --acc-lift:#6A12E0; --acc-soft:#EFE7FF; --yel:#FCD34D; --lav:#A78BFA; --org:#F5A524;
+  --f:'Mona Sans',-apple-system,system-ui,'Segoe UI',Roboto,sans-serif; --mono:'Chivo Mono',ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--f);color:var(--ink-soft);background:var(--white);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+img,video{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+@media(max-width:700px){.wrap{padding:0 16px}}
+
+/* ---- top bar: flashka.ai's frosted pill ---- */
+.nav{position:sticky;top:0;z-index:50;padding:12px 12px 0}
+.nav-in{max-width:1200px;margin:0 auto;padding:0 10px 0 20px;height:60px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;border:1px solid #E7E5EC;box-shadow:0 6px 24px rgba(127,34,254,.08)}
+@media(max-width:700px){.nav-in{padding:0 8px 0 14px;gap:8px}}
+.logo-fk{display:flex;align-items:center;gap:7px;flex:none;color:#262626}
+.mk{display:flex;flex-direction:column;gap:1.5px;width:21px;height:23px;border-radius:4px;background:#262626;padding:2px 2px 2px 4px;flex:none}
+.mk i{flex:1;width:100%;border-radius:1.5px;background:var(--yel)}.mk i+i{background:var(--lav)}
+.logo-fk svg{height:20px;width:auto}
+@media(max-width:400px){.logo-fk svg{height:16px}.mk{width:18px;height:20px}}
+.nav-in .sep{width:1px;height:20px;background:var(--faint)}
+.nav-in .lbl{font-size:15px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.nav-in .sep,.nav-in .lbl{display:none}}
+.tabs{margin-left:auto;display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:3px}
+.tabs button{height:38px;padding:0 16px;border-radius:999px;font-size:15.5px;font-weight:600;color:var(--muted)}
+@media(max-width:400px){.tabs button{padding:0 11px;font-size:14.5px}}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,20,.1)}
+.demo{height:44px;padding:0 20px;border-radius:21px;background:var(--acc);color:#fff;font-size:15.5px;font-weight:700;display:flex;align-items:center;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(142,81,255,.5)}
+.demo:hover{background:var(--acc-lift)}
+@media(max-width:560px){.nav .demo{display:none}}
+.view{display:none}.view.on{display:block}
+
+/* ======================= OVERVIEW ======================= */
+/* hero: flashka.ai's dotted page with its coloured tool tiles drifting round the headline */
+.hero-frame{margin:-72px 12px 0;border-radius:20px;overflow:hidden;position:relative;min-height:780px;display:flex;align-items:flex-end;background:radial-gradient(60% 50% at 80% 30%,rgba(167,139,250,.22) 0,rgba(167,139,250,0) 70%),radial-gradient(50% 40% at 5% 95%,rgba(252,211,77,.18) 0,rgba(252,211,77,0) 70%),#FAFAFA}
+.hero-frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(38,38,38,.11) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.tiles-f{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.tf{position:absolute;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 30%,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 18%,transparent);animation:bob var(--d) ease-in-out infinite alternate;transform:rotate(var(--r))}
+.tf svg{width:55%;height:55%}
+@keyframes bob{0%{transform:translateY(0) rotate(var(--r))}100%{transform:translateY(-14px) rotate(calc(var(--r) * -1))}}
+@media(prefers-reduced-motion:reduce){.tf{animation:none}}
+@media(max-width:900px){.tiles-f{display:none}}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:end;padding-top:170px;padding-bottom:56px}
+@media(max-width:900px){.hero-frame{min-height:0}.hero-in{grid-template-columns:1fr;padding-top:130px;padding-bottom:36px}}
+.eyebrow{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(38px,4.8vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.03em;margin-top:18px;max-width:820px;text-wrap:balance;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);line-height:1.58;margin-top:20px;max-width:680px;color:var(--ink-soft)}
+.cta-row{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-w{height:52px;padding:0 26px;border-radius:21px;background:var(--acc);color:#fff;font-size:17px;font-weight:700;display:inline-flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(142,81,255,.5)}
+.btn-w:hover{background:var(--acc-lift)}
+.btn-o{height:52px;padding:0 22px;border-radius:21px;background:#fff;border:1px solid #E2E0E8;color:var(--ink);font-size:17px;font-weight:600;display:inline-flex;align-items:center;gap:8px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.btn-o:hover{background:#F6F4FA}
+.byline{margin-top:16px;font-size:14.5px;color:var(--muted)}
+.fan{position:relative;height:470px}
+.fan img{position:absolute;width:205px;aspect-ratio:645/1398;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(60,30,120,.22);border:1px solid rgba(0,0,0,.06)}
+.fan .j{width:88px;height:88px;border-radius:22px;aspect-ratio:auto;left:40%;bottom:-6px;z-index:4;box-shadow:0 12px 30px rgba(60,30,120,.3)}
+@media(max-width:900px){.fan{height:330px}.fan img{width:140px;border-radius:13px}.fan .j{width:62px;height:62px;border-radius:15px}}
+
+.stats{margin:12px 12px 0;border-radius:20px;background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 18px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;color:var(--org)}
+.stat span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+@media(max-width:800px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}.stat b{font-size:32px}}
+
+.sec{padding:96px 0}
+@media(max-width:700px){.sec{padding:64px 0}}
+.sec-h{font-size:clamp(31px,4vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.03em;max-width:940px;color:var(--ink)}
+.sec-h b{font-weight:700;color:var(--acc)}
+.sec-p{font-size:18px;line-height:1.6;color:var(--muted);margin-top:18px;max-width:780px}
+.kick{font:500 12.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.flowp{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.flowp div{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;color:var(--ink-soft);line-height:1.45}
+.flowp i{font-style:normal;flex:none;width:24px;height:24px;border-radius:8px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800;margin-top:1px}
+.flowp b{font-weight:700;color:var(--ink)}
+.flowp .k2{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.note{background:var(--cream);border-radius:16px;padding:22px 24px}
+.note h4{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.note h4 i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12.5px}
+.note p{font-size:15.5px;color:var(--muted);line-height:1.55}
+.note+.note{margin-top:10px}
+
+/* your ads */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+@media(max-width:860px){.entries{grid-template-columns:1fr}}
+.ent{background:var(--cream);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;transition:background .15s}
+.ent:hover{background:var(--cream2)}
+.ent .pv{height:420px;border-radius:14px;overflow:hidden;position:relative;background:#000}
+.ent .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ent .pv .tag{position:absolute;left:10px;top:10px;z-index:2;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:6px 8px;border-radius:6px}
+.ent .pv .bot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:30px 12px 12px;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));color:#fff;display:flex;align-items:center;gap:9px}
+.ent .pv .bot img{width:30px;height:30px;border-radius:8px}
+.ent .pv .bot b{font-size:13.5px;display:block;line-height:1.2}.ent .pv .bot small{font-size:11.5px;opacity:.8}
+.ent .pv .bot span.in{margin-left:auto;height:28px;padding:0 12px;border-radius:6px;background:rgba(255,255,255,.22);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.ent .strip{width:100%;border-radius:10px}
+.ent h4{font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.25}
+.ent h4 small{display:block;font-size:14.5px;font-weight:500;color:var(--muted);margin-top:4px;font-style:italic}
+.ent .meta{font:500 12px/1.4 var(--mono);color:var(--muted)}
+.ent dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:1.4}
+.ent dt{color:var(--muted);font-weight:600;white-space:nowrap}
+.ent dd{color:var(--ink-soft)}
+.ent u{font-size:15px;font-weight:700;color:var(--acc);text-underline-offset:3px;text-decoration-color:rgba(127,34,254,.35)}
+.asa{margin-top:16px;font-size:14.5px;color:var(--muted);max-width:900px}
+
+/* the five ideas */
+.list{margin-top:40px;display:flex;flex-direction:column;max-width:980px;border-top:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 6px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .2s}
+.it:hover{background:var(--soft)}
+@media(max-width:600px){.it{grid-template-columns:40px 1fr;gap:10px}}
+.it .em{font-size:26px;font-weight:700;color:var(--acc);letter-spacing:-.02em}
+.it h3{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.28;color:var(--ink)}
+.it p{font-size:16px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:780px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;flex-wrap:wrap}
+.out{display:inline-flex;align-items:baseline;gap:8px;background:var(--acc-soft);color:#5A12C0;padding:5px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.out small{font-weight:500;font-size:13px}
+.see{font-size:15px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+
+/* the outcome */
+.outc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+@media(max-width:860px){.outc{grid-template-columns:1fr}}
+.osh{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;background:radial-gradient(70% 50% at 50% 20%,#9B6BFF 0,#6A12E0 60%,#4B0BA8 100%)}
+.osh::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:20px 20px}
+.osh .mas{position:absolute;left:50%;top:38px;width:150px;height:148px;margin-left:-75px;filter:drop-shadow(0 18px 30px rgba(30,0,80,.45));animation:bob2 3.2s ease-in-out infinite alternate}
+.osh .mas2{position:absolute;top:96px;width:92px;height:90px;opacity:.85;filter:drop-shadow(0 12px 20px rgba(30,0,80,.4))}
+@keyframes bob2{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+.osh>*:not(.mas):not(.mas2){position:relative;z-index:2}
+.osh .k{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.osh h3{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:8px;line-height:1.15;max-width:460px}
+.osh .nums{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.osh .nums div{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 20px;min-width:130px}
+.osh .nums b{display:block;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--yel)}
+.osh .nums span{font-size:14px;color:rgba(255,255,255,.86)}
+.osh .cap{font-size:15px;color:rgba(255,255,255,.82);margin-top:18px;line-height:1.5;max-width:470px}
+.dos{display:flex;flex-direction:column;gap:12px}
+.do{background:var(--cream);border-radius:20px;padding:24px 26px;flex:1}
+.do .k{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.do h4{font-size:21px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.do p{font-size:15.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.endcta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.btn-k{height:54px;padding:0 28px;border-radius:21px;background:var(--acc);color:#fff;font-size:17.5px;font-weight:700;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(142,81,255,.5)}
+.btn-k:hover{background:var(--acc-lift)}
+.btn-l{height:54px;padding:0 24px;border-radius:21px;background:var(--cream);color:var(--ink);font-size:17.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.foot{font-size:13.5px;color:var(--muted);line-height:1.6;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:36px}
+
+/* ======================= PROTOTYPE VIEW ======================= */
+.pwv{padding-top:48px;padding-bottom:70px}
+.pwv>h1{font-size:clamp(34px,4.5vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+.pwv>h1 b{font-weight:700;color:var(--acc)}
+.pwv .sub{font-size:18px;color:var(--muted);margin-top:14px;max-width:900px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.seg{display:inline-flex;background:var(--cream);border-radius:999px;padding:3px}
+.seg button{height:36px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(30,30,20,.12)}
+.wt{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.wt.on{background:var(--acc)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.steps button{height:44px;padding:0 18px;border-radius:999px;background:var(--cream);font-size:15.5px;font-weight:600;color:var(--ink-soft);transition:all .15s}
+.steps button:hover{background:var(--cream2)}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button.td{background:#fff;box-shadow:inset 0 0 0 1.5px var(--faint);color:var(--muted)}
+.steps button.td.on{background:var(--muted);color:#fff;box-shadow:none}
+.stcap{margin-top:14px;font-size:16px;color:var(--muted);min-height:24px;max-width:940px}
+.stcap b{font-weight:700;color:var(--ink)}
+.dcap{margin-top:14px;height:0;overflow:hidden;transition:height .25s}
+.dcap.on{height:58px}
+.dcap-in{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:16px;padding:0 18px;height:58px;font-size:15.5px}
+.dcap-in .pr{flex:none;width:120px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.dcap-in .pr i{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+.dcap-in span{flex:1}
+@media(max-width:600px){.dcap.on{position:fixed;left:8px;right:8px;bottom:8px;z-index:60;margin:0;height:auto}.dcap-in{height:auto;min-height:58px;padding:10px 14px;font-size:14px}.dcap-in .pr{width:60px}}
+.trio{display:flex;gap:28px;justify-content:center;margin-top:26px;--sc:.8}
+@media(max-width:899px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 14px;margin-left:-16px;margin-right:-16px;gap:16px;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}}
+.tcol{flex:none;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center}
+.apill{display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:999px;background:var(--cream);font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:14px;max-width:calc(390px * var(--sc) + 20px);white-space:nowrap;overflow:hidden}
+.apill .mt{height:24px;padding:0 10px;border-radius:99px;background:var(--ring);color:#fff;font-size:12px;display:inline-flex;align-items:center;flex:none;font-weight:700}
+.apill .tx{overflow:hidden;text-overflow:ellipsis}
+.pbox{width:calc(390px * var(--sc));height:calc(844px * var(--sc));position:relative}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--sc));transform-origin:0 0;border-radius:58px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px rgba(30,30,20,.22),0 0 0 2px #2c2c2c inset}
+.tcol.ring .phone{box-shadow:0 30px 60px rgba(30,20,30,.22),0 0 0 6px var(--ring)}
+.tlab{margin-top:16px;text-align:center;max-width:calc(390px * var(--sc) + 10px);min-height:62px}
+.tlab b{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.tlab span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ans{margin-top:10px;width:calc(390px * var(--sc));background:var(--cream);border-radius:16px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}
+.ans label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);background:var(--white);border-radius:10px;padding:5px 9px 4px;min-width:0}
+.ans select{font-size:13.5px;font-weight:700;color:var(--ink);padding:1px 0;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23777' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 2px center no-repeat;width:100%;padding-right:14px;text-overflow:ellipsis}
+.finger{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(30,30,20,.35),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .38s var(--ease),top .38s var(--ease),transform .12s,opacity .2s}
+.finger.on{opacity:1}.finger.press{transform:scale(.72)}
+
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+.idea{background:var(--cream);border-radius:16px;padding:22px 24px;cursor:pointer;transition:background .15s}
+.idea:hover{background:var(--cream2)}
+.idea:last-child{grid-column:1/-1}
+.idea .n{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.idea h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-top:4px;line-height:1.28;color:var(--ink)}
+.idea p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.55}
+.idea .kept{font-size:13.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.qr{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;color:#fff;border-radius:20px;padding:30px 32px;margin-top:40px;flex-wrap:wrap;background:radial-gradient(70% 90% at 80% 20%,#9B6BFF 0,#6A12E0 60%,#4B0BA8 100%)}
+.qr::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:20px 20px}
+.qr>*{position:relative;z-index:2}
+.qr img.code{width:135px;height:135px;background:#fff;border-radius:12px;image-rendering:pixelated}
+.qr h3{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.qr p{font-size:15.5px;color:rgba(255,255,255,.88);margin-top:4px;max-width:480px}
+.qr .demo{margin-left:auto;background:#fff;color:#262626;height:48px;padding:0 24px;font-size:16.5px;box-shadow:none}
+@media(max-width:1080px){.qr img.code{display:none}}
+@media(max-width:700px){.qr .demo{margin-left:0}}
+
+/* ---- inside the phone: Flashka's paywall sheet. Every internal class is fk- ---- */
+.scr{position:absolute;inset:12px;border-radius:46px;overflow:hidden;color-scheme:only light;
+  --c-bg:#F8FAFB; --c-card:#FFFFFF; --c-line:#ECEAF1; --c-ink:#1F1F23; --c-ink2:#4A4A52; --c-mute:#8A8893; --c-lav:#B8A4F8; --c-lavd:#9B79F4; --c-lavs:#EEE8FE; --c-pur:#7F22FE; --c-org:#F5A524; --c-dim:#6F6E73; --c-glow:rgba(167,139,250,.35); --c-row:#F6F4FB;
+  background:var(--c-bg);color:var(--c-ink);font-family:'Mona Sans',-apple-system,'Helvetica Neue',sans-serif;display:flex;flex-direction:column}
+.phone.dk .scr{color-scheme:only dark;--c-bg:#141317; --c-card:#1E1D23; --c-line:#2C2A33; --c-ink:#F3F2F7; --c-ink2:#C9C7D2; --c-mute:#8F8C9A; --c-lavs:#2A2240; --c-dim:#000; --c-glow:rgba(127,34,254,.35); --c-row:#24222B}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font-size:15px;font-weight:600;font-family:-apple-system,sans-serif;position:relative;z-index:6;color:var(--c-ink)}
+.sb.w{color:#fff}
+.sb.ov{position:absolute;left:0;right:0;top:0}
+.sb .isl{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;position:relative;z-index:4}
+.toast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%) translateY(10px);background:rgba(38,38,38,.96);color:#fff;font:600 13.5px/1.3 'Mona Sans',sans-serif;padding:10px 15px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:40;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.pulse{animation:pulse 1.6s ease-out 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,34,254,.75)}100%{box-shadow:0 0 0 16px rgba(127,34,254,0)}}
+.phone.pulse{animation:pring 1.6s ease-out 2}
+@keyframes pring{0%{box-shadow:0 0 0 0 rgba(127,34,254,.8)}100%{box-shadow:0 0 0 26px rgba(127,34,254,0)}}
+.fk-tap{animation:tapme 1.8s ease-out infinite}
+@keyframes tapme{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+
+/* today: their paywall sheet, as captured */
+.fk-cap{position:relative;height:100%;background:#fff}
+.fk-cap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fk-today{position:absolute;left:16px;right:16px;bottom:118px;z-index:5;border:1.5px dashed rgba(38,38,38,.55);border-radius:12px;padding:9px 11px;text-align:center;font-size:12px;line-height:1.5;color:#262626;background:rgba(255,255,255,.92)}
+
+/* step 1: their Meta ad, as a Reel */
+.fk-ad{position:relative;height:100%;background:#000;color:#fff;font-family:-apple-system,'Mona Sans',sans-serif}
+.fk-ad video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fk-ad .top{position:absolute;left:0;right:0;top:50px;z-index:3;display:flex;justify-content:space-between;padding:6px 18px;font-size:19px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.fk-ad .side{position:absolute;right:12px;bottom:190px;z-index:3;display:flex;flex-direction:column;gap:18px;align-items:center;font-size:12px}
+.fk-ad .side svg{width:27px;height:27px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.fk-ad .bot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:60px 14px 26px;background:linear-gradient(0deg,rgba(0,0,0,.82) 30%,rgba(0,0,0,0))}
+.fk-ad .who{display:flex;align-items:center;gap:9px}
+.fk-ad .who img{width:32px;height:32px;border-radius:9px}
+.fk-ad .who b{font-size:14.5px;display:block;line-height:1.15}.fk-ad .who small{font-size:12px;opacity:.8}
+.fk-ad .cpt{font-size:13.5px;line-height:1.4;margin-top:9px;opacity:.95;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fk-ad .inst{margin-top:12px;width:100%;height:42px;border-radius:8px;background:rgba(255,255,255,.95);color:#111;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.fk-ad .inst small{font-size:12px;font-weight:500;color:#555}
+
+/* the paywall: their composition — sheet over home, Ka on a lavender glow, two plans, docked lavender button */
+.fk-pw{display:flex;flex-direction:column;height:100%;background:var(--c-dim)}
+.fk-sheet{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--c-bg);border-radius:22px 22px 0 0;margin-top:2px;position:relative;overflow:hidden}
+.fk-sheet::before{content:"";position:absolute;left:-20%;right:-20%;top:120px;height:240px;background:radial-gradient(50% 50% at 50% 50%,var(--c-glow) 0,transparent 70%);pointer-events:none}
+.fk-hd{display:flex;align-items:center;justify-content:flex-end;height:38px;padding:0 14px;flex:none;position:relative;z-index:3}
+.fk-hd .grab{position:absolute;left:50%;top:7px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--c-line)}
+.fk-hd button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--c-mute);background:var(--c-row)}
+.fk-hd button svg{width:17px;height:17px}
+.fk-pw .scr-body{z-index:2}
+.fk-top{padding:0 22px;text-align:center}
+.fk-kk{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 'Chivo Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--c-lavs);color:var(--c-pur);padding:6px 9px;border-radius:7px}
+.phone.dk .fk-kk{color:#C9B3FF}
+.fk-top h2{font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-top:8px;text-wrap:balance}
+.fk-top h2 em{font-style:normal;color:var(--c-pur)}
+.phone.dk .fk-top h2 em{color:#B79CFF}
+.fk-top p{font-size:13.5px;color:var(--c-ink2);margin-top:5px;line-height:1.4;text-wrap:balance}
+.fk-art{position:relative;height:112px;margin:2px 16px 0;display:flex;align-items:center;justify-content:center;gap:10px}
+.fk-art .ka{width:80px;height:78px;flex:none;filter:drop-shadow(0 10px 18px rgba(127,34,254,.25));animation:bob2 3s ease-in-out infinite alternate}
+.fk-art .ka svg{width:100%;height:100%}
+.fk-mat{width:182px;background:var(--c-card);border-radius:14px;box-shadow:0 8px 24px rgba(60,30,120,.12);border:1px solid var(--c-line);padding:10px 11px;font-size:11.5px;color:var(--c-ink2);text-align:left}
+.fk-mat .src{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--c-ink);font-size:12px}
+.fk-mat .src i{width:14px;height:14px;border-radius:4px;flex:none;background:var(--c-pur)}
+.fk-mat .pl{display:inline-block;font-weight:700;color:var(--c-pur);background:var(--c-lavs);border-radius:5px;padding:2px 6px;margin-top:7px}
+.fk-mat .q{margin-top:7px;padding:7px 8px;border-radius:8px;background:var(--c-row);color:var(--c-ink);font-weight:600;line-height:1.3}
+.fk-mat .wv{display:flex;align-items:center;gap:2px;height:26px;margin-top:7px}
+.fk-mat .wv b{width:3px;border-radius:2px;background:var(--c-pur);animation:wv 1s ease-in-out infinite alternate}
+@keyframes wv{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+.fk-mat .stk{display:flex;gap:4px;margin-top:7px}.fk-mat .stk span{flex:1;height:26px;border-radius:6px;background:var(--c-lavs);border:1px solid var(--c-line);animation:flip 2.4s ease-in-out infinite}
+.fk-mat .stk span:nth-child(2){animation-delay:.3s}.fk-mat .stk span:nth-child(3){animation-delay:.6s}
+@keyframes flip{0%,60%,100%{transform:rotateY(0)}30%{transform:rotateY(180deg);background:#FEF08A}}
+.fk-proof{margin:2px 18px 0;text-align:center;border-radius:12px}
+.fk-proof .r{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--c-ink2);white-space:nowrap}
+.fk-proof .st{display:flex;gap:1px;color:var(--c-org)}.fk-proof .st svg{width:13px;height:13px}
+.fk-proof b{color:var(--c-ink);font-weight:700}
+.fk-proof .qt{font-size:12.5px;color:var(--c-mute);margin-top:4px;font-style:italic}
+.fk-cmp{margin:8px 16px 0;background:var(--c-card);border:1px solid var(--c-line);border-radius:16px;padding:6px 12px 4px}
+.fk-cmp .hr,.fk-cmp .cr{display:grid;grid-template-columns:1fr 46px 70px;gap:6px;align-items:center}
+.fk-cmp .hr{font-size:11.5px;color:var(--c-mute);padding:4px 0 6px;border-bottom:1px solid var(--c-line)}
+.fk-cmp .hr b{font-weight:700;color:var(--c-ink);font-size:12.5px}
+.fk-cmp .hr span{text-align:center}
+.fk-cmp .hr .wz{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--c-pur);font-weight:700}
+.phone.dk .fk-cmp .hr .wz{color:#B79CFF}
+.fk-cmp .hr .wz svg{width:18px;height:18px}
+.fk-cmp .cr{font-size:13px;padding:6px 0;border-bottom:1px solid var(--c-line);color:var(--c-ink)}
+.fk-cmp .cr:last-child{border-bottom:0}
+.fk-cmp .cr .f{text-align:center;color:var(--c-mute);font-weight:600}
+.fk-cmp .cr .w{text-align:center;font-weight:700;color:var(--c-pur);font-size:12px}
+.phone.dk .fk-cmp .cr .w{color:#B79CFF}
+.fk-cmp .cr.ld{font-weight:700}
+.fk-plans{margin:12px 16px 0;display:flex;flex-direction:column;gap:8px;border-radius:16px}
+.fk-plan{position:relative;display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:16px;background:var(--c-card);border:2px solid var(--c-line);text-align:left;color:var(--c-ink);width:100%}
+.fk-plan.on{border-color:var(--c-lavd);background:var(--c-lavs)}
+.fk-plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--c-mute);flex:none;display:grid;place-items:center}
+.fk-plan.on .rd{border-color:var(--c-pur);background:var(--c-pur);color:#fff}
+.fk-plan .rd svg{width:12px;height:12px}
+.fk-plan .nm{font-size:16px;font-weight:700}
+.fk-plan .bl{display:block;font-size:12.5px;color:var(--c-mute);margin-top:1px}
+.fk-plan .pr{margin-left:auto;text-align:right;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.fk-plan .pr small{display:block;font-size:11.5px;font-weight:500;color:var(--c-mute)}
+.fk-plan .tg{position:absolute;right:12px;top:-10px;font:700 10.5px/1 'Mona Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--c-org);color:#fff;padding:5px 8px;border-radius:7px}
+.fk-legal{margin:12px 18px 16px;font-size:11.5px;color:var(--c-mute);line-height:1.45;text-align:center}
+.fk-foot{padding:10px 16px 14px;background:var(--c-bg);border-top:1px solid var(--c-line)}
+.fk-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;background:var(--c-lav);border-bottom:4px solid var(--c-lavd);color:#1F1F23;font:700 17px/1 'Mona Sans',sans-serif;width:100%;letter-spacing:-.01em;transition:transform .1s,border-width .1s}
+.fk-cta:active{transform:translateY(3px);border-bottom-width:1px}
+.fk-help{font-size:12.5px;color:var(--c-mute);text-align:center;margin-top:8px;line-height:1.35;border-radius:8px}
+.fk-help b{color:var(--c-ink2);font-weight:600}
+.fk-links{display:flex;justify-content:center;gap:16px;font-size:11.5px;color:var(--c-mute);margin-top:6px}
+
+/* in the app */
+.fk-app{position:relative;height:100%;background:#FEFEFE;overflow:hidden}
+.fk-app>img{position:absolute;left:0;right:0;top:50px;width:100%}
+.fk-app .ok{position:absolute;left:14px;right:14px;bottom:40px;z-index:3;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(127,34,254,.96);color:#fff;font-size:13px;line-height:1.38;box-shadow:0 10px 30px rgba(60,20,120,.35)}
+.fk-app .ok.x{background:rgba(38,38,38,.96)}
+.fk-app .ok img{width:34px;height:34px;border-radius:9px;flex:none}
+.fk-app .ok b{display:block;font-size:14.5px}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <span class="logo-fk" aria-label="flashka"><span class="mk"><i></i><i></i></span><svg viewBox="0 0 95.41 21.74" fill="currentColor" aria-hidden="true"><path d="M86.3534 21.7097C82.5877 21.7097 80.0576 18.9148 80.0576 13.6194C80.0576 8.29446 82.5877 5.49962 86.3534 5.49962C88.8834 5.49962 90.7663 6.76465 91.5312 8.67691H91.7371L91.8342 6.77347C91.8622 6.22453 92.3155 5.79381 92.8651 5.79381H94.3823C94.9524 5.79381 95.4145 6.25597 95.4145 6.82607V20.4127C95.4145 20.9828 94.9524 21.4449 94.3823 21.4449H92.7694C92.1993 21.4449 91.7371 20.9828 91.7371 20.4127V18.5324H91.5312C90.7663 20.4447 88.8834 21.7097 86.3534 21.7097ZM87.7361 18.7089C90.3544 18.7089 91.6783 16.6201 91.6783 14.4137V12.7956C91.6783 10.5597 90.3544 8.50039 87.7361 8.50039C85.3825 8.50039 83.7939 10.1773 83.7939 13.6194C83.7939 17.032 85.3825 18.7089 87.7361 18.7089Z"/><path d="M67.1866 21.4467C66.6165 21.4467 66.1544 20.9846 66.1544 20.4145V1.03227C66.1544 0.462165 66.6165 0 67.1866 0H68.8584C69.4285 0 69.8906 0.462164 69.8906 1.03226V12.768L71.2145 11.2676L76.1463 6.11418C76.341 5.9107 76.6104 5.79562 76.8921 5.79562H78.5443C79.4604 5.79562 79.9225 6.90009 79.2795 7.5525L74.9508 11.9443L80.1151 19.8499C80.5637 20.5365 80.071 21.4467 79.2509 21.4467H77.3944C77.0447 21.4467 76.7187 21.2696 76.5284 20.9762L73.3033 16.0041L72.3619 14.3861L69.8906 16.8279V20.4145C69.8906 20.9846 69.4285 21.4467 68.8584 21.4467H67.1866Z"/><path d="M50.2978 21.4467C49.7277 21.4467 49.2656 20.9846 49.2656 20.4145V1.03227C49.2656 0.462165 49.7277 0 50.2978 0H51.9107C52.4808 0 52.943 0.462164 52.943 1.03226V8.76698H53.1195C54.0021 6.61936 56.0026 5.50143 58.2679 5.50143C61.4452 5.50143 63.8281 7.32543 63.8281 12.0619V20.4145C63.8281 20.9846 63.366 21.4467 62.7959 21.4467H61.183C60.6129 21.4467 60.1507 20.9846 60.1507 20.4145V12.8563C60.1507 9.91433 59.1505 8.53162 56.8558 8.53162C54.3845 8.53162 52.943 10.4733 52.943 12.8268V20.4145C52.943 20.9846 52.4808 21.4467 51.9107 21.4467H50.2978Z"/><path d="M41.0437 21.7391C37.3349 21.7391 34.9014 20.0927 34.4226 17.5205C34.319 16.9637 34.7924 16.5025 35.3588 16.5025H36.9392C37.5027 16.5025 37.9316 16.9706 38.1296 17.4982C38.541 18.5943 39.6487 19.0914 41.1614 19.0914C43.0148 19.0914 43.9857 18.3853 43.9857 17.1497C43.9857 15.7081 43.0737 15.3551 40.6613 15.0021C36.6603 14.4137 34.748 13.3546 34.748 10.3538C34.748 7.4413 37.3075 5.49962 41.1614 5.49962C44.4703 5.49962 46.757 6.99877 47.303 9.39831C47.4313 9.96192 46.9531 10.4421 46.3751 10.4421H44.8228C44.26 10.4421 43.836 9.97218 43.624 9.45084C43.2502 8.53147 42.334 8.11794 41.0732 8.11794C39.3963 8.11794 38.4254 8.82401 38.4254 10.0302C38.4254 11.3541 39.4845 11.7659 42.1028 12.119C45.8391 12.6191 47.7514 13.737 47.7514 16.8261C47.7514 19.9739 45.0742 21.7391 41.0437 21.7391Z"/><path d="M23.8036 21.7097C20.0379 21.7097 17.5079 18.9148 17.5079 13.6194C17.5079 8.29446 20.0379 5.49962 23.8036 5.49962C26.3337 5.49962 28.2165 6.76465 28.9814 8.67691H29.1873L29.2845 6.77347C29.3125 6.22453 29.7657 5.79381 30.3154 5.79381H31.8325C32.4026 5.79381 32.8648 6.25597 32.8648 6.82607V20.4127C32.8648 20.9828 32.4026 21.4449 31.8325 21.4449H30.2196C29.6495 21.4449 29.1873 20.9828 29.1873 20.4127V18.5324H28.9814C28.2165 20.4447 26.3337 21.7097 23.8036 21.7097ZM25.1863 18.7089C27.8046 18.7089 29.1285 16.6201 29.1285 14.4137V12.7956C29.1285 10.5597 27.8046 8.50039 25.1863 8.50039C22.8328 8.50039 21.2441 10.1773 21.2441 13.6194C21.2441 17.032 22.8328 18.7089 25.1863 18.7089Z"/><path d="M2.70658 8.76697V20.4145C2.70658 20.9846 3.16874 21.4467 3.73884 21.4467H5.35174C5.92184 21.4467 6.384 20.9846 6.384 20.4145V8.76697H10.9022V5.79561H6.384V4.00103C6.384 3.11845 6.73703 2.50064 8.03149 2.50064H8.97032C9.54042 2.50064 10.0026 2.03849 10.0026 1.46839V1.03226C10.0026 0.462158 9.54042 0 8.97032 0H7.00181C4.29523 0 2.70658 1.32387 2.70658 3.7951V5.79561H1.03226C0.462158 5.79561 0 6.25777 0 6.82787V7.73471C0 8.30481 0.462157 8.76697 1.03226 8.76697H2.70658ZM12.3267 8.76697V20.4145C12.3267 20.9846 12.7889 21.4467 13.359 21.4467H14.9719C15.542 21.4467 16.0041 20.9846 16.0041 20.4145V1.03226C16.0041 0.462158 15.542 0 14.9719 0H13.359C12.7889 0 12.3267 0.462158 12.3267 1.03226V5.79561V8.76697Z"/></svg></span>
+  <span class="sep"></span><span class="lbl">Growth audit · by Adapty</span>
+  <div class="tabs"><button data-v="over" class="on">Overview</button><button data-v="pw">Prototype</button></div>
+  <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</div></nav>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+  <header class="hero hero-frame">
+    <div class="tiles-f" id="tilesf" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">Growth audit · December 2026 · Prepared by Adapty</div>
+        <h1>Your ads sell three different exam nights. <em>Your paywall sells one.</em></h1>
+        <p class="lead">Your Meta ads promised “Esame domani”, “Carica i tuoi PDF” and “Registri la lezione”: an exam tomorrow, a pile of PDFs, a lecture to transcribe. In the app, every new student signs up, answers the onboarding, lands on home and meets the same sheet: Professor Ka beside a gold coin, Yearly or Monthly, and “Get Premium yearly”. We kept Ka, your two plans and your lavender button, and rebuilt the sheet so it opens on the promise that brought each student in, at your App Store prices.</p>
+        <div class="cta-row">
+          <button class="btn-w" data-open="pw">Open the three paywalls</button>
+          <button class="btn-o" data-walk>▶ Watch the 30-second walkthrough</button>
+        </div>
+        <p class="byline">Built from your paywall and onboarding as screensdesign captured them, your App Store listing, flashka.ai and your ads in the Meta Ad Library.</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="img/ss2.jpg" style="left:0;top:70px;transform:rotate(-8deg)" alt="">
+        <img src="img/ss3.jpg" style="left:29%;top:6px;transform:rotate(-1deg);z-index:2" alt="">
+        <img src="img/ss5.jpg" style="left:58%;top:80px;transform:rotate(7deg)" alt="">
+        <img class="j" src="img/icon.jpg" alt="">
+      </div>
+    </div>
+  </header>
+
+  <div class="stats"><div class="wrap">
+    <div class="stat"><b><i>★</i> 4.8</b><span>from 403 ratings on the US App Store, 343 of them five stars</span></div>
+    <div class="stat"><b>2M+</b><span>students, as your App Store listing and flashka.ai put it</span></div>
+    <div class="stat"><b>1 a day</b><span>AI deck generation on Free. Wizard: unlimited, says flashka.ai/pricing</span></div>
+    <div class="stat"><b>$5.00</b><span>a month for Wizard yearly: $59.99 on the App Store, ÷ 12</span></div>
+  </div></div>
+
+  <section class="sec"><div class="wrap about">
+    <div>
+      <div class="kick">What this is</div>
+      <h2 class="sec-h">We rebuilt your paywall around <b>the exam they downloaded you for</b>.</h2>
+      <p class="sec-p">Adapty powers subscriptions for 30,000+ apps, so we see what moves purchases across the market. Nearly 500 apps build their paywalls and onboarding in Adapty Flow Builder, and millions of dollars in subscription revenue pass through it every month. For Flashka we looked at one screen only: the paywall.</p>
+      <div class="flowp">
+        <div class="k2">Your paywall today</div>
+        <div><i>1</i><span>Splash, tracking prompt, three welcome slides, sign-up, then the onboarding, notifications and home. The paywall rises as a sheet over home. <b>Kept: your tracking prompt stays on the second screen, where it belongs.</b></span></div>
+        <div><i>2</i><span>A headline, Professor Ka beside a gold coin on a lavender glow, and an X in the corner. <b>In the rebuild: the headline names the ad’s promise, and Ka stands beside what they came to make.</b></span></div>
+        <div><i>3</i><span>Two plans: Yearly selected, with an orange tag, and Monthly below. <b>Kept, with Free vs Wizard above them and your 4.8 stars between.</b></span></div>
+        <div><i>4</i><span>The lavender button: “Get Premium yearly”. <b>In the rebuild it names the plan your store sells and what it charges: “Get Wizard · $59.99/year”.</b></span></div>
+        <div><i>5</i><span>The X. <b>Straight back to home. No second paywall.</b></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="note"><h4><i>1</i>Your design, not ours</h4><p>Your #F8FAFB background, the two-bar logo mark, the chunky #B8A4F8 button with its #9B79F4 bottom edge, the grab handle and X of the sheet, Ka on a lavender glow, and the Wizard mascot from flashka.ai/pricing. Type is Mona Sans, as on flashka.ai. Your app is light, so Light is the default; Dark is our approximation. The in-app screens are cut from your App Store screenshots.</p></div>
+      <div class="note"><h4><i>2</i>Your prices, as the App Store lists them</h4><p>Your US listing has “Wizard Subscription” at $9.99, $59.99 and $3.99, plus “Black Friday Discount” at $29.99. Your paywall offers a year and a month, so we read $59.99 as the year and $9.99 as the month. $59.99 ÷ 12 = $5.00 a month, 50% less than 12 × $9.99 = $119.88. No SKU is marked as a trial, so this build shows none, and no invented discount or timer.</p></div>
+      <div class="note"><h4><i>3</i>One thing we noticed</h4><p>flashka.ai/pricing sells three plans: Free, Beast ($48 a year on the web) and Wizard. The App Store lists only Wizard, and the paywall button says “Premium”. If Beast is coming to the app, it is the natural second plan for this sheet; until it is in the store, we left it out. We saw one capture of your paywall, and it was blurred, so tell us what you have already tested.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Your ads, from Atlas</div>
+    <h2 class="sec-h">Each ad promises one evening. <b>The paywall should keep that promise.</b></h2>
+    <p class="sec-p">Atlas sees your paid installs on TikTok’s Pangle network with no creatives on file, so we went to the Meta Ad Library. Flashka.ai ran Italian install ads there from November 2025 to January 2026; none is live today. These three make three different promises, and each one becomes a phone in the prototype.</p>
+    <div class="entries" id="entries"></div>
+    <p class="asa">Ads from the Meta Ad Library, advertiser Flashka.ai, all inactive at the time of writing; Italian copy as it ran, English under it is ours. Channel mix from Atlas (AppMagic ad intelligence, April to October 2026).</p>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">The five ideas</div>
+    <h2 class="sec-h">Ranked by what we would <b>test first</b>.</h2>
+    <p class="sec-p">Tap any of them to open that change on all three phones.</p>
+    <div class="list" id="list"></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="kick">Potential outcome</div>
+    <h2 class="sec-h">Five changes to <b>the one sheet every subscription passes through</b>.</h2>
+    <div class="outc">
+      <div class="osh">
+        <img class="mas2" src="img/beast.svg" style="left:13%;transform:rotate(-10deg)" alt="">
+        <img class="mas2" src="img/beast.svg" style="right:13%;transform:rotate(10deg) scaleX(-1)" alt="">
+        <img class="mas" src="img/wizard.svg" alt="">
+        <div class="k">Run together</div>
+        <h3>Their exam on the sheet, what Free leaves them, and a button that says what it costs</h3>
+        <div class="nums"><div><b>+15–20%</b><span>purchases</span></div><div><b>+3–8%</b><span>ARPU</span></div></div>
+        <p class="cap">Each version runs as its own A/B test against today’s sheet, judged on revenue per paywall view.</p>
+      </div>
+      <div class="dos">
+        <div class="do"><div class="k">Do this week</div><h4>Pass the ad to the paywall</h4><p>Your Adjust attribution already knows which campaign brought each install. In Flow Builder that one value sets the headline, the picture and the order of the Free vs Wizard rows. Anyone without it sees today’s sheet. It goes live without an app release.</p></div>
+        <div class="do"><div class="k">Then</div><h4>Ask for the exam date, and use it</h4><p>Your exam planner already asks for it. Put it in the onboarding, and the sheet can say what Free gives them before that day: one deck and one quiz a day, against unlimited.</p></div>
+        <div class="do"><div class="k">And measure</div><h4>Revenue per paywall view, by ad</h4><p>Adapty reports conversions, plan mix and refunds per campaign, plan and storefront, so you see whether the exam-tomorrow crowd takes the month and the PDF crowd takes the year.</p></div>
+      </div>
+    </div>
+    <div class="endcta"><button class="btn-k" data-open="pw">Open the prototype</button><a class="btn-l" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    <p class="foot">Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps, not measured lift for Flashka. Today’s paywall, onboarding and screen order are from the screensdesign.com capture of Flashka for iOS; the paywall frame there is blurred, so its layout is read from the frame and “Get Premium yearly” from the capture’s caption. 4.8 from 403 ratings, “+2M students”, the in-app purchase list and the screenshots are from your US App Store listing, December 2026 (via the iTunes lookup and AppMagic). Plan limits (Free: 1 AI deck generation, 1 quiz or timed exam, 1 lecture transcript a day and 10 messages with Professor Ka; Wizard: unlimited), “a whole document, up to 200 pages”, the Wizard mascot, Mona Sans and “Cancel at least one day before your renewal date” are from flashka.ai and flashka.ai/pricing. The quote is a review on flashka.ai. Arithmetic: $59.99 ÷ 12 = $5.00; 12 × $9.99 = $119.88, so the year saves 50%; Free counts before an exam are 1 a day × the days left. Ads are from the Meta Ad Library, advertiser Flashka.ai. Channel mix is from Atlas.</p>
+  </div></section>
+</div>
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-pw">
+  <div class="wrap pwv">
+    <div class="kick">Prototype · one paywall, three ads</div>
+    <h1>Three ads, three exam nights. <b>One paywall opens on each.</b></h1>
+    <p class="sub">A student who saw “Esame domani”, one who saw “Carica i tuoi PDF” and one who saw “Registri la lezione”. Same prices, same design. Tap the steps, or tap inside any phone to pick a plan, buy or close. Change the ad or the exam date under a phone and its paywall rewrites itself.</p>
+    <div class="tools">
+      <div class="seg" id="theme"><button data-th="light" class="on">Light</button><button data-th="dark">Dark</button></div>
+      <div class="seg" id="lang"><button class="on">English</button></div>
+      <button class="wt" id="wt" data-walk>▶ 30-second walkthrough</button>
+    </div>
+    <div class="steps" id="steps">
+      <button data-st="today" class="td">Today</button><button data-st="ad">1 · The ad</button><button data-st="pw" class="on">2 · The paywall</button><button data-st="cmp">3 · Free vs Wizard</button><button data-st="plans">4 · Plans</button><button data-st="open">5 · In the app</button>
+    </div>
+    <p class="stcap" id="stcap"></p>
+    <div class="dcap" id="dcap"><div class="dcap-in"><span id="dtx"></span><div class="pr"><i id="dpr"></i></div></div></div>
+    <div class="trio" id="trio"></div>
+    <div class="ideas" id="ideas"></div>
+    <div class="qr">
+      <img class="code" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three paywalls in your hand. Every screen is buildable in Adapty Flow Builder and testable against today’s.</p></div>
+      <a class="demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(s,r){ return (r||document).querySelector(s); }, $$=function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+function SV(d,w,fill){ return '<svg viewBox="0 0 24 24" fill="'+(fill||'none')+'" stroke="currentColor" stroke-width="'+(w||2)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'; }
+var XI=SV('<path d="M6 6l12 12M18 6 6 18"/>',2.2), CHECK=SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>',3.4);
+var STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+var HEART=SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',2), CMT=SV('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',2), SEND=SV('<path d="M22 3 11 13M22 3l-7 18-4-8-8-4z"/>',2);
+var G={ theme:'light', step:'pw' };
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var WIZ='<img src="img/wizard.svg" alt="" style="width:100%;height:100%">';
+
+/* their plan limits, from flashka.ai/pricing (Free: per day; Wizard: unlimited) */
+var LIM={
+  deck:['AI deck generations',1],
+  quiz:['Quizzes & timed exams',1],
+  tr:['Lecture transcripts',1],
+  ka:['Messages with Professor Ka',10]
+};
+var ORDER=['deck','quiz','tr'];
+
+/* the three ads: Meta Ad Library, advertiser Flashka.ai */
+var ADS={
+  exam:{n:'“Esame domani”',short:'Exam tomorrow',ring:'#0069A8',vid:'ad-exam',
+    kk:'From your ad · “Esame domani”', lead:['quiz','deck'],
+    h:{1:'Exam tomorrow? <em>Make tonight count.</em>',7:'Exam in a week? <em>Quiz yourself every day.</em>',30:'Exam in a month? <em>Every review, planned.</em>',0:'Ready for <em>every exam</em>, not just the next one.'},
+    s:'Upload your notes once. Flashcards, quizzes and timed exams come from your own material.',
+    mat:'exam', it:'Esame domani. Zero tempo da perdere. Carico gli appunti una volta e l’app li trasforma subito in flashcard e quiz.', en:'Exam tomorrow. No time to lose. I upload my notes once and the app turns them into flashcards and quizzes.',
+    hook:'Domani ho un’esame e ho scoperto questo solo ora', meta:'Meta · Italy · ran Dec 21–29, 2025 · 11s', promise:'Exam tomorrow: notes in, flashcards and quizzes out, tonight.', app:'app-exam'},
+  pdf:{n:'“Carica i tuoi PDF”',short:'PDFs to cards',ring:'#7008E7',vid:'ad-pdf',
+    kk:'From your ad · “Carica i tuoi PDF”', lead:['deck','quiz'],
+    h:{1:'Every PDF, as <em>flashcards and quizzes</em>. Tonight.',7:'Every PDF, as <em>flashcards and quizzes</em>.',30:'Every PDF, as <em>flashcards and quizzes</em>.',0:'Every PDF, as <em>flashcards and quizzes</em>.'},
+    s:'A whole document, up to 200 pages, becomes one deck. Each card linked to the page it came from.',
+    mat:'pdf', it:'Ho appena capito perché tutti stanno cancellando ChatGPT: questa app studia al posto tuo. Carica i tuoi PDF e in pochi secondi li trasforma in flashcard e quiz.', en:'I just got why everyone is deleting ChatGPT: upload your PDFs and in seconds they become flashcards and quizzes.',
+    hook:'Ho appena capito perché tutti stanno cancellando ChatGPT', meta:'Meta · Italy · ran Nov 21–Dec 11, 2025 · 8s', promise:'Your PDFs become flashcards and quizzes in seconds.', app:'app-pdf'},
+  lec:{n:'“Registri la lezione”',short:'Lecture to notes',ring:'#BB4D00',vid:'ad-lec',
+    kk:'From your ad · “Registri la lezione”', lead:['tr','deck'],
+    h:{1:'Record the lecture. <em>Study it by tonight.</em>',7:'Record every lecture. <em>Get every transcript.</em>',30:'Record every lecture. <em>Get every transcript.</em>',0:'Record every lecture. <em>Get every transcript.</em>'},
+    s:'Your lecture, transcribed, then turned into flashcards and quizzes.',
+    mat:'lec', it:'Questa app registra le tue lezioni, le trascrive in pochi secondi e crea automaticamente flashcard e quiz.', en:'This app records your lectures, transcribes them in seconds and makes flashcards and quizzes automatically.',
+    hook:'Registri la lezione e la carichi qui. Te la sbobina in zero secondi', meta:'Meta · Italy · ran Dec 3–22, 2025 · 4 versions · 15s', promise:'Record the lecture, get the transcript, then cards and a quiz.', app:'app-lec'}
+};
+var EXAM={1:'Tomorrow',7:'In a week',30:'In a month',0:'No date yet'};
+
+/* prices: App Store “Wizard Subscription”; per month and saving: our arithmetic */
+var PR={y:['Yearly','$59.99 billed yearly','$5.00','per month','SAVE 50%'],m:['Monthly','Billed monthly','$9.99','per month','']};
+var CTA={y:'$59.99/year',m:'$9.99/month'};
+
+/* the three phones */
+var PH=[
+  {ad:'exam',exam:'1',lab:['The night before','Saw “Esame domani”. Exam tomorrow']},
+  {ad:'pdf',exam:'30',lab:['The PDF pile','Saw “Carica i tuoi PDF”. Exam in a month']},
+  {ad:'lec',exam:'7',lab:['The lecture','Saw “Registri la lezione”. Exam in a week']}
+];
+var COL=PH.map(function(){ return {}; });
+function initCol(i,keep){ var c=COL[i], p=PH[i]; if(!keep||!c.ad){ c.ad=p.ad; c.exam=p.exam; } c.pl='y'; c.scr=c.scr||'pw'; return c; }
+PH.forEach(function(p,i){ initCol(i); });
+
+var TCAP={
+  today:'<b>Today.</b> Your paywall as screensdesign captured it, blurred past its layout: a headline, Ka and a gold coin, Yearly and Monthly, “Get Premium yearly”. It rises over home after sign-up and the onboarding, the same for every new student.',
+  ad:'<b>Step 1.</b> Where the student starts: one of your Meta ads, as a Reel. Tap “Install now”. Sign-up and your onboarding run unchanged, then the paywall.',
+  pw:'<b>Step 2. Proposed:</b> the sheet opens on the ad’s promise, Ka beside what they came to make, and your 4.8 stars under it.',
+  cmp:'<b>Step 3. Proposed:</b> Free vs Wizard, counted up to their exam: Free gives one deck and one quiz a day, Wizard has no limit.',
+  plans:'<b>Step 4. Proposed:</b> your two plans, Yearly priced per month, and a button that names Wizard and what it charges.',
+  open:'<b>Step 5.</b> The button opens Apple’s sheet, then the app. The X goes straight back to home too. No second paywall.'
+};
+
+function sb(w,ov){ return '<div class="sb'+(w?' w':'')+(ov?' ov':'')+'"><span>9:41</span><i class="isl"></i><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/></svg></span></div>'; }
+
+/* today: as captured */
+function scrToday(){
+  return '<div class="fk-cap"><img src="img/today.jpg" alt="Flashka paywall as captured">'+
+    '<div class="fk-today" data-act="tnext">Today, as captured: the same sheet for every new student, whatever ad brought them.</div></div>'; }
+
+/* step 1: the ad, as a Reel */
+function scrAd(i){ var A=ADS[COL[i].ad];
+  return '<div class="fk-ad"><video src="img/'+A.vid+'.mp4" poster="img/'+A.vid+'.jpg" autoplay muted loop playsinline></video>'+sb(1,1)+
+    '<div class="top"><span>Reels</span><span style="font-size:15px;opacity:.9">Sponsored</span></div>'+
+    '<div class="side">'+HEART+CMT+SEND+'</div>'+
+    '<div class="bot"><div class="who"><img src="img/icon.jpg" alt=""><div><b>Flashka.ai</b><small>Sponsored</small></div></div><div class="cpt">'+esc(A.it)+'</div>'+
+    '<button class="inst fk-tap" data-act="get"><span>Install now</span><small>App Store</small></button></div></div>'; }
+
+/* the material card beside Ka */
+function matHTML(c){ var A=ADS[c.ad], d=+c.exam;
+  if(A.mat==='exam') return '<div class="fk-mat"><div class="src"><i style="background:#0069A8"></i>Microeconomics</div><span class="pl">Exam date · '+(d?d+' d left':'not set')+'</span><div class="q">What does microeconomics study?</div></div>';
+  if(A.mat==='pdf') return '<div class="fk-mat"><div class="src"><i></i>Lecture 6.pdf</div><span class="pl">Generating cards</span><div class="stk"><span></span><span></span><span></span></div></div>';
+  var bars=''; for(var k=0;k<22;k++){ bars+='<b style="height:'+(8+((k*37)%18))+'px;animation-delay:'+(k%5)*.12+'s"></b>'; }
+  return '<div class="fk-mat"><div class="src"><i style="background:#BB4D00"></i>Lecture · recording</div><div class="wv">'+bars+'</div><span class="pl" style="margin-top:4px">00:02 · Transcribing</span></div>'; }
+
+/* Free vs Wizard, counted to their exam */
+function cmpHTML(c){ var A=ADS[c.ad], d=+c.exam;
+  var head=d===1?'Before your exam · tomorrow':d?'Before your exam · in '+d+' days':'Every day';
+  var order=A.lead.concat(ORDER.filter(function(k){ return A.lead.indexOf(k)<0; }));
+  return '<div class="fk-cmp" data-hl="cmp"><div class="hr"><b>'+head+'</b><span>Free</span><span class="wz">'+WIZ.replace('100%;height:100%','18px;height:18px')+'Wizard</span></div>'+
+    order.map(function(k){ var L=LIM[k], n=L[1]*(d||1), ld=A.lead.indexOf(k)>=0; return '<div class="cr'+(ld?' ld':'')+'"><span>'+esc(L[0])+'</span><span class="f">'+n+'</span><span class="w">Unlimited</span></div>'; }).join('')+'</div>'; }
+
+function planHTML(c,k){ var P=PR[k], on=c.pl===k;
+  return '<button class="fk-plan'+(on?' on':'')+'" data-act="plan" data-p="'+k+'"><span class="rd">'+(on?CHECK:'')+'</span><span><span class="nm">'+P[0]+'</span><span class="bl">'+P[1]+'</span></span><span class="pr">'+P[2]+'<small>'+P[3]+'</small></span>'+(P[4]?'<span class="tg">'+P[4]+'</span>':'')+'</button>'; }
+
+function scrPW(i){
+  var c=COL[i], A=ADS[c.ad];
+  return '<div class="fk-pw">'+sb(1)+'<div class="fk-sheet"><div class="fk-hd"><i class="grab"></i><button data-act="x" aria-label="Close">'+XI+'</button></div><div class="scr-body">'+
+    '<div class="fk-top" data-hl="head"><span class="fk-kk">'+esc(A.kk)+'</span><h2>'+A.h[c.exam]+'</h2><p>'+esc(A.s)+'</p></div>'+
+    '<div class="fk-art" data-hl="art"><div class="ka">'+WIZ+'</div>'+matHTML(c)+'</div>'+
+    '<div class="fk-proof" data-hl="proof"><div class="r"><span class="st">'+STAR+STAR+STAR+STAR+STAR+'</span><b>4.8</b> on the App Store · <b>2M+</b> students</div><div class="qt">“It has saved my grades, from 5’s and 6’s to 8’s and 9’s.”</div></div>'+
+    cmpHTML(c)+
+    '<div class="fk-plans" data-hl="plans">'+planHTML(c,'y')+planHTML(c,'m')+'</div>'+
+    '<div class="fk-legal">Wizard renews automatically until you cancel. Cancel at least one day before your renewal date.</div></div>'+
+    '<div class="scr-foot fk-foot"><button class="fk-cta" data-act="buy" data-hl="cta">Get Wizard · '+CTA[c.pl]+'</button><div class="fk-help" data-hl="help"><b>Unlimited decks, quizzes, transcripts.</b> Cancel anytime.</div><div class="fk-links"><span>Restore</span><span>Terms</span><span>Privacy</span></div></div></div></div>';
+}
+
+/* in the app */
+function scrApp(i,mode){ var c=COL[i], A=ADS[c.ad];
+  var ok=mode==='open'?'<div class="ok"><img src="img/icon.jpg" alt=""><div><b>Wizard is on</b>'+esc(CTA[c.pl])+' · no limits until '+(+c.exam===1?'your exam tomorrow':'your exam')+' and after it.</div></div>'
+    :'<div class="ok x"><img src="img/icon.jpg" alt=""><div><b>Closed straight back to home</b>No second paywall. Free keeps working: 1 deck and 1 quiz a day.</div></div>';
+  return '<div class="fk-app">'+sb(0,1)+'<img src="img/'+A.app+'.jpg" alt="">'+ok+'</div>'; }
+
+function stepScr(st){ return (st==='plans'||st==='cmp')?'pw':st; }
+function phoneHTML(i){
+  var c=COL[i], s=c.scr, inner;
+  if(s==='today') inner=scrToday(i); else if(s==='ad') inner=scrAd(i); else if(s==='open'||s==='closed') inner=scrApp(i,s); else inner=scrPW(i);
+  return '<div class="phone'+(G.theme==='dark'?' dk':'')+'"><section class="scr" data-s="'+s+'">'+inner+'<div class="toast"></div></section></div>';
+}
+function drawCol(i,keep){
+  var box=$('#trio .tcol[data-i="'+i+'"] .pbox'); if(!box) return;
+  var ph=box.querySelector('.phone'), b=box.querySelector('.scr-body'), y=b?b.scrollTop:0;
+  var tmp=document.createElement('div'); tmp.innerHTML=phoneHTML(i);
+  if(ph) box.replaceChild(tmp.firstChild,ph); else box.insertBefore(tmp.firstChild,box.firstChild);
+  if(keep){ var nb=box.querySelector('.scr-body'); if(nb) nb.scrollTop=y; }
+  var pt=$('#trio .tcol[data-i="'+i+'"] .apill .tx'); if(pt) pt.textContent=pillText(i);
+  var col=$('#trio .tcol[data-i="'+i+'"]'); if(col) col.style.setProperty('--ring',ADS[COL[i].ad].ring);
+}
+function go(i,s){ COL[i].scr=s; drawCol(i); }
+function pillText(i){ var c=COL[i]; return ADS[c.ad].n+' · exam: '+EXAM[c.exam].toLowerCase(); }
+function opts(o,v,f){ return Object.keys(o).map(function(k){ return '<option value="'+k+'"'+(k===String(v)?' selected':'')+'>'+esc(f?f(o[k]):o[k])+'</option>'; }).join(''); }
+function ansHTML(i){ var c=COL[i];
+  return '<div class="ans" data-ans="'+i+'"><label>Came from<select data-k="ad">'+opts(ADS,c.ad,function(a){ return a.n; })+'</select></label><label>Exam is<select data-k="exam">'+['1','7','30','0'].map(function(k){ return '<option value="'+k+'"'+(k===c.exam?' selected':'')+'>'+EXAM[k]+'</option>'; }).join('')+'</select></label></div>'; }
+function syncAns(i){ var a=$('#trio [data-ans="'+i+'"]'); if(!a) return; $$('select',a).forEach(function(s){ s.value=COL[i][s.dataset.k]; }); }
+document.addEventListener('change',function(e){
+  var s=e.target.closest('[data-ans] select'); if(!s) return; var i=+s.closest('[data-ans]').dataset.ans; COL[i][s.dataset.k]=s.value;
+  if(COL[i].scr!=='pw') COL[i].scr='pw'; drawCol(i);
+  var b=$('#trio .tcol[data-i="'+i+'"] .scr-body'); if(b) b.scrollTop=0;
+  $$('#trio .tcol[data-i="'+i+'"] [data-hl=head]').forEach(pulseEl);
+  if(s.dataset.k==='exam') setTimeout(function(){ var bx=$('#trio .tcol[data-i="'+i+'"] .pbox'), bb=$('.scr-body',bx), el=$('[data-hl=cmp]',bx); if(bb&&el){ bb.scrollTo({top:Math.max(0,offTop(el,bb)-20),behavior:'smooth'}); pulseEl(el); } },350);
+});
+
+function renderTrio(){
+  $('#trio').innerHTML=PH.map(function(p,i){
+    return '<div class="tcol" data-i="'+i+'" style="--ring:'+ADS[COL[i].ad].ring+'"><div class="apill"><span class="mt">Meta ad</span><span class="tx">'+pillText(i)+'</span></div><div class="pbox"><i class="finger"></i></div><div class="tlab"><b>'+p.lab[0]+'</b><span>'+p.lab[1]+'</span></div>'+ansHTML(i)+'</div>';
+  }).join('');
+  PH.forEach(function(p,i){ drawCol(i); });
+}
+function paintSteps(){ $$('#steps button').forEach(function(b){ b.classList.toggle('on',b.dataset.st===G.step); }); $('#stcap').innerHTML=TCAP[G.step]||''; $$('#trio .tcol').forEach(function(t){ t.classList.toggle('ring',G.step!=='today'); }); }
+function offTop(el,b){ var y=0; while(el&&el!==b){ y+=el.offsetTop; el=el.offsetParent; } return y; }
+var STOFF={cmp:['[data-hl=cmp]',20],plans:['[data-hl=plans]',60]};
+function setStep(st,keep){ G.step=st; PH.forEach(function(p,i){ initCol(i,keep); COL[i].scr=stepScr(st); }); paintSteps(); PH.forEach(function(p,i){ drawCol(i); syncAns(i); });
+  if(STOFF[st]) PH.forEach(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(STOFF[st][0],box); if(b&&el) b.scrollTop=Math.max(0,offTop(el,b)-STOFF[st][1]); }); }
+function toast(i,m){ var e=$('#trio .tcol[data-i="'+i+'"] .toast'); if(!e) return; e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(function(){ e.classList.remove('show'); },2200); }
+
+/* taps inside a phone change only that phone */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]'); if(!t) return; var col=t.closest('.tcol'); if(!col) return;
+  var i=+col.dataset.i, c=COL[i], a=t.dataset.act;
+  if(a==='get'){ go(i,'pw'); toast(i,'Installed · sign-up and onboarding as today'); pulseAll1(i,'head'); }
+  else if(a==='plan'){ c.pl=t.dataset.p; drawCol(i,true); toast(i,c.pl==='y'?'Yearly: $5.00 a month, $59.99 a year':'Monthly: $9.99 a month'); }
+  else if(a==='tnext'){ toast(i,'Today: the same sheet for every student'); }
+  else if(a==='buy'){ toast(i,'Apple’s purchase sheet opens here'); clearTimeout(c.bt); c.bt=setTimeout(function(){ if(c.scr!=='pw') return; go(i,'open'); },1500); }
+  else if(a==='x'){ go(i,'closed'); }
+});
+function pulseAll1(i,hl){ setTimeout(function(){ $$('#trio .tcol[data-i="'+i+'"] [data-hl="'+hl+'"]').forEach(pulseEl); },60); }
+
+function fit(){ var w=document.documentElement.clientWidth||innerWidth; if(w<300) w=Math.max(w,(screen&&screen.width)||390,320); var sc=w>=1240?0.8:w>=900?(w-160)/(3*390):(w-48)/390; sc=Math.min(0.8,Math.max(0.42,sc)); $('#trio').style.setProperty('--sc',sc.toFixed(3)); }
+
+/* ---- the five ideas ---- */
+var IDEAS=[
+  {t:'Open the paywall on the promise of their ad',p:'Your ads make three different promises: “Esame domani” (an exam tomorrow), “Carica i tuoi PDF” (PDFs into flashcards and quizzes) and “Registri la lezione” (a lecture, transcribed). The paywall makes none of them. Your attribution already knows which campaign brought each install, so let it set the headline: “Exam tomorrow? Make tonight count.”, “Every PDF, as flashcards and quizzes.”, “Record every lecture. Get every transcript.”, with the line under it in your App Store listing’s own words.',o:'CR +15–20%',u:'expected',st:'pw',hl:'head',kept:'Kept: your sheet, its X, the lavender glow and Professor Ka. A student with no campaign sees today’s headline.'},
+  {t:'Show what Free leaves them before the exam',p:'Your pricing page is clear about the limits: Free gives 1 AI deck generation, 1 quiz or timed exam and 1 lecture transcript a day; Wizard has none. The paywall shows none of that. Put three rows above the plans, Free against Wizard, counted up to their exam date: a week out, Free is 7 decks and 7 quizzes, Wizard is unlimited. The row their ad promised comes first.',o:'CR +10–20%',u:'expected · ARPU +3–8%',st:'cmp',hl:'cmp',kept:'Kept: your limits, word for word from flashka.ai/pricing. Without a date the rows read “every day”.'},
+  {t:'Put 4.8 stars and 2M+ students under the headline',p:'Your US App Store listing has 4.8 stars from 403 ratings and says 2M+ students; flashka.ai shows a counter and student reviews. The sheet carries no proof. One line under the art, “4.8 on the App Store · 2M+ students”, and one short review from your own site: “It has saved my grades, from 5’s and 6’s to 8’s and 9’s.”',o:'CR +10–15%',u:'expected · ARPU +2–5%',st:'pw',hl:'proof',kept:'Kept: the quote is verbatim from flashka.ai, with nothing added.'},
+  {t:'Swap the gold coin for what they came to make',p:'Today Ka stands beside a gold coin: the picture says “pay”. Put the student’s own work there instead, drawn from your app: an exam date with the days left and a quiz card for the exam ad, a PDF turning into a deck for the PDF ad, a lecture recording turning into a transcript for the lecture ad. Ka gets your Wizard mascot from flashka.ai/pricing, so the plan has a face.',o:'CR +5–10%',u:'expected · ARPU +2–5%',st:'pw',hl:'art',kept:'Kept: Ka, the lavender glow and the place on the sheet. Only the coin goes.'},
+  {t:'Make the button name Wizard and what it charges',p:'Your button reads “Get Premium yearly”, while the App Store sells “Wizard Subscription” and flashka.ai calls the plan Wizard. Let the button follow the selected plan: “Get Wizard · $59.99/year” or “Get Wizard · $9.99/month”. The line under it says what that buys and how to leave: “Unlimited decks, quizzes, transcripts. Cancel anytime.”',o:'CR +3–8%',u:'expected · ARPU +1–3%',st:'plans',hl:'cta',kept:'Kept: your chunky lavender button with its darker bottom edge, docked under the scroll.'}
+];
+function ideaRow(d){ return '<div class="row"><span class="out">'+d.o+' <small>'+d.u+'</small></span><span class="see">See it on the phones →</span></div>'; }
+$('#ideas').innerHTML=IDEAS.map(function(d,i){ return '<div class="idea" data-idea="'+i+'"><div class="n">Idea '+(i+1)+' of 5</div><h3>'+d.t+'</h3><p>'+esc(d.p)+'</p>'+ideaRow(d)+'<div class="kept">'+esc(d.kept)+'</div></div>'; }).join('');
+$('#list').innerHTML=IDEAS.map(function(d,i){ return '<div class="it" data-idea="'+i+'"><div class="em">0'+(i+1)+'</div><div><h3>'+d.t+'</h3><p>'+esc(d.p)+'</p>'+ideaRow(d)+'</div></div>'; }).join('');
+
+/* your ads: three Meta Reels, each opening a phone */
+var ENC=['exam','pdf','lec'];
+var REB={exam:'“Exam tomorrow? Make tonight count.”, quizzes first in Free vs Wizard, counted to the exam.',pdf:'“Every PDF, as flashcards and quizzes.”, AI deck generations first, a PDF turning into a deck beside Ka.',lec:'“Record every lecture. Get every transcript.”, lecture transcripts first, a recording beside Ka.'};
+$('#entries').innerHTML=ENC.map(function(k,i){ var A=ADS[k]; return '<div class="ent" role="button" tabindex="0" data-phone="'+i+'"><div class="pv"><video src="img/'+A.vid+'.mp4" poster="img/'+A.vid+'.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Meta · Reels</span><div class="bot"><img src="img/icon.jpg" alt=""><div><b>Flashka.ai</b><small>Sponsored</small></div><span class="in">Install now</span></div></div>'+
+  '<img class="strip" src="img/'+A.vid+'-strip.jpg" alt="">'+
+  '<h4>“'+esc(A.hook)+'”<small>'+esc(A.en)+'</small></h4><div class="meta">'+esc(A.meta)+'</div><dl><dt>The promise</dt><dd>'+esc(A.promise)+'</dd><dt>Today it lands on</dt><dd>Sign-up, the onboarding, home, then the same paywall as everyone.</dd><dt>In the rebuild</dt><dd>'+esc(REB[k])+'</dd></dl><u>Open its paywall</u></div>'; }).join('');
+
+function pulseEl(el){ if(!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
+function toTrio(){ var t=$('#trio'); if(!t) return; var y=t.getBoundingClientRect().top+scrollY-(innerWidth<900?84:Math.max(84,(innerHeight-t.offsetHeight)/2)); window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); }
+var HLOFF={head:0,art:60,proof:150,cmp:20,plans:60,cta:0};
+function showIdea(n){
+  var d=IDEAS[n]; stopWalk(); showView('pw'); setStep(d.st);
+  setTimeout(function(){
+    toTrio();
+    if(d.hl!=='cta') $$('#trio [data-hl="'+d.hl+'"]').forEach(function(el){ var b=el.closest('.scr-body'); if(b) b.scrollTop=Math.max(0,offTop(el,b)-(HLOFF[d.hl]||0)); });
+    pulseAll(d.hl); if(d.hl==='cta') pulseAll('help');
+  },80);
+}
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-idea]'); if(c) showIdea(+c.dataset.idea); });
+document.addEventListener('click',function(e){ var c=e.target.closest('[data-phone]'); if(!c) return; var i=+c.dataset.phone; stopWalk(); showView('pw'); setStep('ad');
+  setTimeout(function(){ toTrio(); var col=$('#trio .tcol[data-i="'+i+'"]'); col.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); pulseEl($('.phone',col)); },80); });
+
+/* ---- views ---- */
+function showView(v){ $$('.view').forEach(function(x){ x.classList.remove('on'); }); $('#view-'+v).classList.add('on'); $$('.tabs button').forEach(function(b){ b.classList.toggle('on',b.dataset.v===v); });
+  if(v!=='pw') stopWalk();
+  var q=new URLSearchParams(location.search); q.delete('open'); q.delete('step'); if(v==='pw') q.set('view','proto'); else q.delete('view'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')); scrollTo(0,0); fit(); }
+$$('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.v); }); });
+$$('[data-open]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.open); }); });
+$$('#steps button').forEach(function(b){ b.addEventListener('click',function(){ stopWalk(); setStep(b.dataset.st,true); }); });
+$$('#theme button').forEach(function(b){ b.addEventListener('click',function(){ G.theme=b.dataset.th; $$('#theme button').forEach(function(x){ x.classList.toggle('on',x===b); }); $$('#trio .phone').forEach(function(p){ p.classList.toggle('dk',G.theme==='dark'); }); }); });
+
+/* ---- the 30-second walkthrough: drives the real phones ---- */
+var walk={on:false,tok:0};
+function wait(ms,tk){ return new Promise(function(res,rej){ setTimeout(function(){ tk===walk.tok?res():rej('stop'); },ms); }); }
+function cap(t,p){ $('#dtx').textContent=t; $('#dpr').style.width=p+'%'; }
+async function tap(i,sel,tk){
+  var col=$('#trio .tcol[data-i="'+i+'"]'), box=$('.pbox',col), el=$(sel,box), f=$('.finger',box); if(!el) return;
+  var b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  f.classList.add('on'); f.style.left=(r.left-b.left+r.width/2)+'px'; f.style.top=(r.top-b.top+r.height/2)+'px';
+  await wait(380,tk); f.classList.add('press'); await wait(120,tk); f.classList.remove('press'); el.click(); await wait(160,tk);
+}
+async function scrollAll(sel,off,tk){ var bs=PH.map(function(p,i){ var box=$('#trio .tcol[data-i="'+i+'"] .pbox'), b=$('.scr-body',box), el=$(sel,box); return b&&el?[b,b.scrollTop,Math.max(0,offTop(el,b)-off)]:null; }).filter(Boolean), t0=performance.now();
+  while(true){ var k=Math.min(1,(performance.now()-t0)/600), e=1-Math.pow(1-k,3); bs.forEach(function(x){ x[0].scrollTop=x[1]+(x[2]-x[1])*e; }); if(k>=1) break; await wait(16,tk); } }
+function pulseAll(hl){ $$('#trio [data-hl="'+hl+'"]').forEach(pulseEl); }
+function setSel(i,k,v){ var s=$('#trio .tcol[data-i="'+i+'"] [data-k='+k+']'); s.value=v; s.dispatchEvent(new Event('change',{bubbles:true})); }
+async function startWalk(){
+  stopWalk(); var tk=++walk.tok; walk.on=true; showView('pw'); $('#dcap').classList.add('on'); $('#wt').classList.add('on'); $('#wt').textContent='■ Stop walkthrough';
+  var t0=performance.now();
+  try{
+    setStep('ad'); toTrio();
+    cap('Three students, three of your Meta ads: an exam tomorrow, a pile of PDFs, a lecture.',8); await wait(2600,tk);
+    await tap(0,'[data-act=get]',tk); go(1,'pw'); go(2,'pw');
+    cap('Sign-up and your onboarding run as today. Then the sheet opens on the ad’s promise.',20); pulseAll('head'); await wait(2400,tk);
+    cap('Ka stands beside what they came to make, not a gold coin.',30); pulseAll('art'); await wait(1900,tk);
+    cap('4.8 stars and 2M+ students, with a review from flashka.ai.',40); await scrollAll('[data-hl=proof]',150,tk); pulseAll('proof'); await wait(1700,tk);
+    await scrollAll('[data-hl=cmp]',20,tk);
+    cap('Free vs Wizard, counted to their exam: one deck and one quiz a day, against no limit.',54); pulseAll('cmp'); await wait(2400,tk);
+    setSel(1,'exam','7'); await wait(500,tk); await scrollAll('[data-hl=cmp]',20,tk);
+    cap('Change the exam date and the counts follow: a week out, Free is 7 of each.',64); await wait(2000,tk);
+    await scrollAll('[data-hl=plans]',60,tk);
+    cap('Your two plans. Yearly reads $5.00 a month, $59.99 billed yearly, save 50%.',76); pulseAll('plans'); await wait(1800,tk);
+    await tap(2,'[data-p=m]',tk);
+    cap('The button names Wizard and what it charges, whichever plan is picked.',86); pulseAll('cta'); await wait(1700,tk);
+    cap('One tap to Apple’s sheet. The X goes straight back to home. No second paywall.',96); await tap(1,'[data-act=x]',tk); await wait(300,tk); await tap(0,'[data-act=buy]',tk); await wait(1900,tk);
+    cap('That’s the paywall. Every part of it buildable in Flow Builder.',100); console.log('walkthrough ms',Math.round(performance.now()-t0));
+    await wait(1000,tk); stopWalk(); setStep('pw');
+  }catch(e){}
+}
+function stopWalk(){ if(!walk.on) return; walk.on=false; walk.tok++; $('#dcap').classList.remove('on'); $('#wt').classList.remove('on'); $('#wt').textContent='▶ 30-second walkthrough'; $$('.finger').forEach(function(f){ f.classList.remove('on'); }); }
+$$('[data-walk]').forEach(function(b){ b.addEventListener('click',function(){ if(walk.on&&b.id==='wt'){ stopWalk(); return; } startWalk(); }); });
+document.addEventListener('pointerdown',function(e){ if(!walk.on||!e.isTrusted) return; if(e.target.closest('#wt')) return; if(e.target.closest('#trio,#steps,#theme,.tabs,.nav')) stopWalk(); },true);
+
+/* hero: flashka.ai's tool tiles, drifting round the headline */
+(function(){
+  var T=[
+    ['#7008E7','<rect x="4.04" y="4.04" width="15.92" height="15.92" rx="2.59" stroke-width="1.86"/><path d="M4.04 12.08H19.96" stroke-width="1.86"/>',14,11,-8],
+    ['#155DFC','<path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8M17 16h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M3 16h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1M10 2h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1"/>',4,64,6],
+    ['#F54900','<path d="M17.5 22h.5a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3M14 2v4a2 2 0 0 0 2 2h4M2 19a2 2 0 0 1 4 0v1a2 2 0 0 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 0 1-4 0v-1a2 2 0 0 1 4 0"/>',30,13,9],
+    ['#FF2056','<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4M2 10h4M2 14h4M2 18h4M21.378 5.626a2.121 2.121 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>',2,40,-7],
+    ['#497D00','<path d="M21 8V3h-5M21 3l-5 5M17 21h2a2 2 0 0 0 2-2M21 12v3M3 7V5a2 2 0 0 1 2-2M5 21l4.144-4.144a1.21 1.21 0 0 1 1.712 0L13 19M9 3h3M4 11h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1"/>',58,10,8],
+    ['#0069A8','<path d="M16 14v2.2l1.6 1M16 2v4M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5M3 10h5M8 2v4M22 16a6 6 0 1 1-12 0 6 6 0 0 1 12 0"/>',72,14,-6],
+    ['#C800DE','<path d="M3 3.4v16a2 2 0 0 0 2 2h16"/><path d="M7.8 18.4v-4.8M12.6 18.4v-7.2M17.4 18.4V7.6"/>',86,9,5],
+    ['#008236','<path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',95,30,-5],
+    ['#BB4D00','<path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/>',94,58,7],
+    ['#C6005C','<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1"/>',46,12,-9]
+  ], h='';
+  T.forEach(function(t,n){ h+='<span class="tf" style="--c:'+t[0]+';left:'+t[2]+'%;top:'+t[3]+'%;--r:'+t[4]+'deg;--d:'+(3.2+n*.45)+'s">'+SV(t[1],2)+'</span>'; });
+  $('#tilesf').innerHTML=h;
+})();
+
+renderTrio(); fit(); paintSteps(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('pageshow',fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+(function(){ var q=new URLSearchParams(location.search), st=q.get('step'); if(q.get('view')==='proto'||q.get('open')==='proto') showView('pw'); if(st) setStep(st); })();
+</script>
+<script>
+/* GitHub Pages lets browsers keep this page for 10 minutes; if a newer build is live, reload onto it */
+var BUILD='b1';
+fetch(location.pathname+'?cb='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(h){
+  var m=h.match(/var BUILD='([^']+)'/); if(m && m[1]!==BUILD){ var q=new URLSearchParams(location.search); q.set('v',m[1]); location.replace(location.pathname+'?'+q.toString()); }
+}).catch(function(){});
+</script>
+</body>
+</html>
